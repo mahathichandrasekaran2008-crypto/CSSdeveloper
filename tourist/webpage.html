@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Experience</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay text-center">
+
+        <h1 class="display-4 fw-bold">A Journey Through Nature</h1>
+        <p class="lead mt-3">
+            Step into a world where the rustle of leaves, the gentle hum of streams, and the golden glow of sunsets 
+            create a symphony for the soul. Let your senses wander and your heart find peace.
+        </p>
+        <!-- Audio -->
+<div class="my-4">
+    <audio controls>
+        <source src="Ilakana_Kavithai.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+</div>
+
+<!-- Video -->
+        <div class="my-4">
+            <video width="30%", height="10%"controls>
+                <source src="nature.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <!-- Enquiry Link -->
+        <a href="form.html" class="btn btn-success btn-lg mt-4">book your tickets for trip</a>
+
+    </div>
+</body>
+</html>
+

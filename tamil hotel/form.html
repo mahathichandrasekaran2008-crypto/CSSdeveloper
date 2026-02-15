@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking - Thala Vazhai Ilai Virundhu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: 'Noto Serif Tamil', serif;
+      background: #FDF5E6;
+      color: #2F1B0F;
+    }
+    h1 {
+      text-align: center;
+      color: #A0522D;
+      font-size: 2.5rem;
+    }
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #355E3B;
+      border-radius: 5px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #355E3B;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #D4AF37;
+    }
+    #message {
+      display: none;
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #D4AF37;
+      color: #2F1B0F;
+      border-radius: 5px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>சீட் & உணவு புக் செய்யுங்கள்!</h1>
+  <form id="bookingForm">
+    <label for="name">பெயர்:</label>
+    <input type="text" id="name" required>
+
+    <label for="date">தேதி:</label>
+    <input type="date" id="date" required>
+
+    <label for="time">நேரம்:</label>
+    <input type="time" id="time" required>
+
+    <label for="people">எண்ணிக்கை:</label>
+    <input type="number" id="people" min="1" required>
+
+    <label for="table">டேபிள் வகை:</label>
+    <select id="table" required>
+      <option value="">தேர்வு செய்யுங்கள்</option>
+      <option>பாட்டாவின் ஃபேமிலி திண்ணை</option>
+      <option>கொலம் கப்பிள் சீட்</option>
+      <option>நாட்டமை குரூப் ஹால்</option>
+      <option>விந்து வீடு சோலோ</option>
+    </select>
+
+    <label for="food">உணவு வகை:</label>
+    <select id="food" required>
+      <option value="">தேர்வு செய்யுங்கள்</option>
+      <option>முழு விருந்து</option>
+      <option>சிறப்பு குழம்பு</option>
+      <option>வடை வகைகள்</option>
+      <option>ஃபில்டர் காப்பி</option>
+      <option>சீசனல் ஸ்பெஷல்</option>
+    </select>
+
+    <button type="submit">சப்மிட் செய்யுங்கள்</button>
+  </form>
+  <div id="message"></div>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('message').innerText = 'வாங்க சார், உங்கள் புகிங் கன்ஃபர்ம்! இந்த விருந்து உங்களுக்கு பழைய தமிழ் கதைகளின் மகிழ்ச்சியும், வயிறு நிறைந்த சந்தோஷமும் கொடுக்கும். என்ன, ரெடியா? 🌿🍌😊';
+      document.getElementById('message').style.display = 'block';
+      this.reset(); // Optional: Reset form
+    });
+  </script>
+</body>
+</html>

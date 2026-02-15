@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NebulaFrame • Cosmic Video</title>
+
+<style>
+  :root {
+    --bg: #0a0018;
+    --glow: #9d4edd;
+    --glow2: #7dd3fc;
+    --glass: rgba(40,20,90,0.3);
+    --text: #f1f5f9;
+    --soft: #a0a8c0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    background-image: radial-gradient(circle at 20% 30%, #3a008844 0%, transparent 50%);
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(10,5,40,0.7);
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 5%;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 2.1rem;
+    background: linear-gradient(90deg, var(--glow), var(--glow2));
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  input {
+    flex: 1;
+    max-width: 500px;
+    padding: 0.7rem 1.2rem;
+    border-radius: 50px;
+    background: var(--glass);
+    color: white;
+    border: none;
+  }
+
+  main { padding: 1rem 5% 5rem; max-width: 1400px; margin: auto; }
+
+  h2 { margin: 2rem 0 1rem; font-size: 1.6rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.6rem;
+  }
+
+  .card {
+    background: var(--glass);
+    border: 1px solid rgba(157,78,221,0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .card:hover { transform: translateY(-8px); }
+
+  .thumb { height: 158px; background: #000; }
+
+  video { width: 100%; height: 100%; object-fit: cover; }
+
+  .info { padding: 0.8rem; font-size: 0.95rem; }
+
+  .bottom {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: rgba(10,5,40,0.85);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  button {
+    background: none;
+    border: none;
+    color: var(--soft);
+    cursor: pointer;
+  }
+
+  button.active { color: white; text-shadow: 0 0 10px var(--glow); }
+
+  .page { display: none; }
+  .page.active { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NebulaFrame</div>
+  <input placeholder="Search...">
+</header>
+
+<main>
+  <div id="home" class="page active">
+    <h2>Working Previews</h2>
+    <div class="grid">
+
+      <!-- All videos should now autoplay (muted + loop) -->
+      <div class="card">
+        <div class="thumb">
+          <video muted loop playsinline autoplay preload="metadata">
+            <source src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">360p – Fastest</div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">
+          <video muted loop playsinline autoplay preload="metadata">
+            <source src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_5MB.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">720p – Best balance</div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">
+          <video muted loop playsinline autoplay preload="metadata">
+            <source src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_5MB.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">720p Variant</div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">
+          <video muted loop playsinline autoplay preload="metadata">
+            <source src="https://filesamples.com/samples/video/mp4/sample_1280x720.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">Different 720p</div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">
+          <video muted loop playsinline autoplay preload="metadata">
+            <source src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">360p Quick</div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">
+          <video muted loop playsinline autoplay preload="metadata">
+            <source src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_5MB.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">Another 720p</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="history" class="page">
+    <h2>History</h2>
+    <div id="hist" class="grid"><div>Click cards to add here</div></div>
+  </div>
+</main>
+
+<div class="bottom">
+  <button class="active" data-p="home">Home</button>
+  <button data-p="history">History</button>
+</div>
+
+<script>
+document.querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(b.dataset.p).classList.add('active');
+    document.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+    b.classList.add('active');
+  };
+});
+
+document.querySelectorAll('.card').forEach(c => {
+  c.onclick = () => {
+    const h = document.getElementById('hist');
+    h.innerHTML = '';
+    const clone = c.cloneNode(true);
+    const v = clone.querySelector('video');
+    if (v) v.removeAttribute('loop');
+    h.appendChild(clone);
+  };
+});
+</script>
+</body>
+</html>
