@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahathi • Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary:   #7dd3fc;     /* bright sky blue */
+      --accent1:   #c084fc;     /* soft violet */
+      --accent2:   #f472b6;     /* soft hot pink */
+      --accent3:   #67e8f9;     /* cyan */
+      --bg-main:   #0f172a;     /* slate-900 – clean dark background */
+      --bg-darker: #020617;     /* near black for footer */
+      --text:      #f1f5f9;     /* very bright readable white */
+      --text-muted:#cbd5e1;     /* light gray for secondary text */
+      --gray:      #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background: var(--bg-main);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Gentle moving aura background – now less intense */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background:
+        radial-gradient(circle at 30% 40%, var(--accent1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, var(--accent2) 0%, transparent 55%),
+        radial-gradient(circle at 20% 80%, var(--accent3) 0%, transparent 52%);
+      background-size: 180% 180%, 200% 200%, 220% 220%;
+      opacity: 0.10;
+      filter: blur(90px);
+      mix-blend-mode: screen;
+      animation: auraPulse 32s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      background:
+        radial-gradient(circle at 60% 30%, var(--primary) 0%, transparent 48%),
+        radial-gradient(circle at 40% 70%, var(--accent3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, var(--accent1) 0%, transparent 45%);
+      background-size: 210% 210%, 190% 190%, 230% 230%;
+      opacity: 0.08;
+      filter: blur(140px);
+      mix-blend-mode: overlay;
+      animation: auraPulse 42s ease-in-out infinite reverse;
+    }
+
+    @keyframes auraPulse {
+      0%   { transform: scale(1.03) translate(0%, 0%); }
+      50%  { transform: scale(1.08) translate(3%, -2%); }
+      100% { transform: scale(1.03) translate(0%, 0%); }
+    }
+
+    .page-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(15,23,42,0.65) 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      z-index: 100;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.18);
+    }
+
+    nav .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-shadow: 0 0 14px rgba(125,211,252,0.5);
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.8rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      text-shadow: 0 0 12px var(--primary);
+    }
+
+    header.hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      z-index: 2;
+    }
+
+    .profile-photo-container {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid rgba(125,211,252,0.3);
+      box-shadow: 0 0 40px rgba(125,211,252,0.4), inset 0 0 20px rgba(255,255,255,0.1);
+      transition: all 0.4s ease;
+    }
+
+    .profile-photo-container:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 60px rgba(125,211,252,0.6), inset 0 0 30px rgba(255,255,255,0.15);
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3.8rem, 10vw, 8rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(125,211,252,0.6);
+      letter-spacing: -1px;
+    }
+
+    .hero-content p {
+      font-size: 1.65rem;
+      max-width: 720px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .btn {
+      background: linear-gradient(145deg, rgba(125,211,252,0.22), rgba(192,132,252,0.14));
+      color: white;
+      padding: 1.1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.15rem;
+      border: 1px solid rgba(125,211,252,0.35);
+      box-shadow: 0 0 30px rgba(125,211,252,0.3);
+      transition: all 0.35s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn:hover {
+      background: linear-gradient(145deg, rgba(125,211,252,0.38), rgba(192,132,252,0.28));
+      box-shadow: 0 0 50px rgba(125,211,252,0.55);
+      transform: translateY(-5px);
+    }
+
+    section {
+      padding: 10rem 0 8rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 4rem;
+      color: var(--primary);
+      text-shadow: 0 0 18px rgba(125,211,252,0.45);
+    }
+
+    #about p {
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.3rem;
+      text-align: center;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .skill-tag {
+      background: rgba(125,211,252,0.14);
+      color: white;
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      border: 1px solid rgba(125,211,252,0.28);
+      box-shadow: 0 0 16px rgba(125,211,252,0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    #projects .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: rgba(30,41,59,0.65);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(125,211,252,0.18);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35), 0 0 20px rgba(125,211,252,0.12);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(125,211,252,0.45);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.45), 0 0 40px rgba(125,211,252,0.28);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .project-info {
+      padding: 1.8rem;
+    }
+
+    .project-info h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .project-links a {
+      color: var(--primary);
+      margin-right: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    #contact {
+      background: rgba(15,23,42,0.75);
+      color: white;
+      text-align: center;
+      border-top: 1px solid rgba(125,211,252,0.18);
+    }
+
+    #contact .container {
+      max-width: 800px;
+    }
+
+    #contact p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      color: var(--text-muted);
+    }
+
+    .social-links a {
+      color: var(--gray);
+      font-size: 2.2rem;
+      margin: 0 1.2rem;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+      transform: scale(1.2);
+      text-shadow: 0 0 16px var(--primary);
+    }
+
+    footer {
+      background: var(--bg-darker);
+      color: var(--gray);
+      text-align: center;
+      padding: 3rem 0;
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(125,211,252,0.12);
+    }
+
+    @media (max-width: 768px) {
+      .hero-content { gap: 2rem; }
+      .profile-photo-container { width: 200px; height: 200px; }
+      .hero-content h1 { font-size: clamp(3.2rem, 9vw, 6.2rem); }
+      .hero-content p { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-overlay"></div>
+
+<nav>
+  <div class="container">
+    <div class="logo">Mahathi</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="profile-photo-container">
+      <img 
+        src="nono.jpeg" 
+        alt="Mahathi – Profile Photo" 
+        class="profile-photo"
+      />
+    </div>
+
+    <h1>Hello, I'm Mahathi</h1>
+    <p>Student • Creative Thinker • From Tamil Nadu<br>Passionate about technology, design & learning new things</p>
+    <a href="#contact" class="btn">Let's Connect →</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <p>
+      Hi! I'm Mahathi, currently based in Tamil Nadu.  
+      I'm an enthusiastic learner with a strong interest in technology, creativity, and problem-solving.  
+      I enjoy building things, exploring new ideas, and turning concepts into reality. And i have interests in fields
+      such as cybersecurity and forensics.  
+      Always eager to collaborate and learn.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2>Skills</h2>
+    <div class="skills">
+      <span class="skill-tag">HTML & CSS</span>
+      <span class="skill-tag">JavaScript</span>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">Problem Solving</span>
+      <span class="skill-tag">Git & GitHub</span>
+      <span class="skill-tag">Communication</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2>Projects & Work</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="Screenshot 2026-02-16 210909.png" alt="Project 1">
+        <div class="project-info">
+          <h3>Project One</h3> 
+          <p>Here is screenshot of my project for your reference.</p>
+          <p>This is one of my best project from which i could learn more things in technical field.</p>
+          <div class="project-links">
+            <a href="#">learn</a>
+            <a href="#">enjoy</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="Screenshot 2026-02-16 210607.png" alt="Project 2">
+        <div class="project-info">
+          <h3>Project Two</h3>
+          <p>This is also a screenshot of my project which i have created recently</p>
+          <p>Through this i have have learnt to to create a project in very creative manner</p>
+          <div class="project-links">
+            <a href="#">learn</a>
+            <a href="#">achieve</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Get in Touch</h2>
+    <p>I'm always open to new opportunities, questions, or just a friendly chat.<br>Reach out anytime!</p>
+    
+    <div class="social-links">
+      <a href="https://github.com/mahathichandrasekaran2008-crypto/CSSdeveloper"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/feed/"><i class="fab fa-linkedin"></i></a>
+      <a href="mailto:your.email@example.com"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Mahathi • Made with curiosity • Tamil Nadu, India</p>
+  </div>
+</footer>
+
+</body>
+</html>
